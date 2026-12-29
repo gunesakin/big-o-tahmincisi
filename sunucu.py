@@ -6,8 +6,10 @@ bu sunucuya gizlice kod çalıştıramaz.
 """
 import json
 import secrets
+import sys
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 
 from bigo.olcum import karsilastir, olc
 from bigo.ornekler import GIRDILER, ORNEKLER
@@ -55,7 +57,7 @@ class Istek(BaseHTTPRequestHandler):
             return self.yanitla(403, "{}")
         if self.path != "/":
             return self.yanitla(404, "{}")
-        with open("index.html", encoding="utf-8") as f:
+        with open(Path(__file__).with_name("index.html"), encoding="utf-8") as f:
             sayfa = f.read()
         ornekler = [{"ad": a, "kod": k.strip() + "\n", "girdi": GIRDILER.get(a)} for a, _, k in ORNEKLER]
         self.yanitla(200, sayfa.replace("__ANAHTAR__", ANAHTAR)
@@ -83,5 +85,6 @@ class Istek(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
     print(f"http://localhost:{PORT}  (durdurmak için Ctrl+C)")
     ThreadingHTTPServer(("127.0.0.1", PORT), Istek).serve_forever()

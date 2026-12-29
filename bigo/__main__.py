@@ -27,4 +27,5 @@ def ana():
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")   # √, ² ve ✓ her dildeki Windows'ta yazılabilsin
     ana()

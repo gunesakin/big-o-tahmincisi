@@ -18,6 +18,7 @@ def sonuclar(ornekler=ORNEKLER):
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")   # √, ² ve ✓ her dildeki Windows'ta yazılabilsin
     liste = list(sonuclar())
     olcumler = [None] * len(liste)
     if "--olc" in sys.argv:
